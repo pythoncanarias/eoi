@@ -172,12 +172,12 @@ import requests
 import pprint
 
 # Get the currency value for EUR to JPY:
-url = "https://cdn.jsdelivr.net/gh/fawazahmed0/currency-api@1/latest/currencies/eur/jpy.json"
+url = "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur.json"
 r = requests.get(url)
 data = r.json()
 print("La respuesta es de tipo:", r.headers['content-type'])
 assert isinstance(data, dict)
-pprint.pprint(data)
+pprint.pprint({'date': data['date'], 'jpy': data['eur']['jpy']})
 ```
 
 La salida podría ser:
@@ -193,7 +193,7 @@ los tipos de cambio en el momento actual. Usa la API del Banco Central Europeo.
 ```python
 import requests
 
-url = "https://api.exchangerate.host/latest"
+url = "https://allratestoday.com/api/compat/exchangerate-host/latest"
 r = requests.get(url)
 if r.ok:
     data = r.json()  # Los datos estan referidos al Euro
@@ -204,17 +204,17 @@ if r.ok:
 La salida (abreviada) debería parecerse a esto:
 
 ```
-Un euro al cambio son 4.357993 AED
-Un euro al cambio son 94.844426 AFN
-Un euro al cambio son 121.497602 ALL
-Un euro al cambio son 582.121682 AMD
-Un euro al cambio son 2.13372 ANG
-Un euro al cambio son 757.495131 AOA
-Un euro al cambio son 114.837637 ARS
-Un euro al cambio son 1.603444 AUD
-Un euro al cambio son 2.137286 AWG
-Un euro al cambio son 2.018312 AZN
-Un euro al cambio son 1.956035 BAM
+Un euro al cambio son 1.633 AUD
+Un euro al cambio son 6.0522 BRL
+Un euro al cambio son 1.5278 CAD
+Un euro al cambio son 0.9209 CHF
+Un euro al cambio son 7.0565 CNY
+Un euro al cambio son 24.504 CZK
+Un euro al cambio son 7.4757 DKK
+Un euro al cambio son 0.833 GBP
+Un euro al cambio son 8.302 HKD
+Un euro al cambio son 364.45 HUF
+Un euro al cambio son 19605.54 IDR
 ...
 ```
 
@@ -227,7 +227,7 @@ información sobre los códigos de las divisas en la [Wikipedia sobre ISO
 ```python
 import requests
 
-url = "https://api.exchangerate.host/latest"
+url = "https://allratestoday.com/api/compat/exchangerate-host/latest"
 r = requests.get(url)
 if r.ok:
     data = r.json()  # Los datos estan referidos al Euro
@@ -240,9 +240,9 @@ if r.ok:
 Salida:
 
 ```
-Un euro al cambio son 25.442013 CZK
-Un euro al cambio son 0.8516 GBP
-Un euro al cambio son 1.186695 USD
+Un euro al cambio son 24.504 CZK
+Un euro al cambio son 0.833 GBP
+Un euro al cambio son 1.0585 USD
 ```
 
 ### Otros tipos de peticiones
